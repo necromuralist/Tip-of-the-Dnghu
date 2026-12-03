@@ -1,0 +1,61 @@
+#+BEGIN_COMMENT
+.. title: NLTK Test
+.. slug: nltk-test
+.. date: 2026-12-02 14:17:39 UTC-08:00
+.. tags: nltk
+.. category: NLTK
+.. link: 
+.. description: 
+.. type: text
+.. status: 
+.. updated: 
+
+#+END_COMMENT
+
+#+begin_notecard
+**Note:** To make this work (on December 2, 2026) I had to load the init file first:
+
+=pyvenv-activate Tip-of-the-Dnghu
+=M-x load-file=
+=~/.config/emacs/init.el=
+
+Then execute all the blocks (starting with the PROPERTY to set the kernel).
+#+end_notecard
+
+#+begin_notecard
+I put the nltk data outside of the default so I need to set the path in the =NLTK_DATA= environment variable. To make it easier I'm using the [[https://virtualfish.readthedocs.io/en/latest/plugins.html#environment-variables-environment][Virtualfish =environment= plugin]].
+
+=vf addplugin envronment=
+
+Then to edit the =.env= file:
+
+=vf environment=
+
+and in the file:
+
+=NLTK_DATA=~/.local/share/nltk_data/=
+#+end_notecard
+
+* Setup Jupyter and Pandas
+#+PROPERTY: header-args :session ~/.local/share/jupyter/runtime/kernel-cf6caea7-610a-4fc7-bf38-dff37b83bd1c.json
+#+BEGIN_SRC jupyter python :results none :exports none
+%load_ext autoreload
+%autoreload 2
+#+END_SRC
+
+#+begin_src python :results none
+# python
+from dataclasses import dataclass
+
+# pip
+import nltk
+from nltk.corpus import brown
+#+end_src
+
+#+begin_src python
+print(brown.words())
+#+end_src
+
+#+RESULTS:
+: ['The', 'Fulton', 'County', 'Grand', 'Jury', 'said', ...]
+
